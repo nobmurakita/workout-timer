@@ -173,7 +173,7 @@ const sound = {
     if (!this.enabled) return;
     this.unlock();
     const now = this.now();
-    this.beep(now + 0.05, TONE.countdown.freq, TONE.countdown.dur);
+    this.beep(now + 0.05, TONE.go.countdown, TONE.countdown.dur);
     this.beep(now + 0.35, TONE.go.freq, 0.3);
   },
 
@@ -210,10 +210,14 @@ const sound = {
   },
 };
 
+/**
+ * カウントダウン（ピッ・ピッ）と切り替わりの音（ピー）。
+ * ピーはカウントダウンと同じ高さのまま伸ばす。ワーク終了は開始より低くして聞き分けられるようにする。
+ */
 const TONE = {
-  countdown: { freq: 880, dur: 0.12 },
-  go: { freq: 1320, dur: 0.6 },   // ワーク開始
-  stop: { freq: 660, dur: 0.6 },  // ワーク終了
+  countdown: { dur: 0.12 },
+  go: { countdown: 880, freq: 880, dur: 0.5 },    // ワーク開始
+  stop: { countdown: 698, freq: 698, dur: 0.5 },  // ワーク終了
 };
 
 /**
@@ -225,12 +229,15 @@ function scheduleCues(phase, nextPhase, remaining) {
   const now = sound.now();
   const end = now + remaining;
 
+  // 次がワーク以外（レスト・セット休憩）ならワーク終了の音にする。全体の完了前は開始と同じカウントダウン
+  const tone = nextPhase && nextPhase.type !== 'work' ? TONE.stop : TONE.go;
+
   for (const offset of [2, 1]) {
     const t = end - offset;
     // フェーズ開始直後（前フェーズの終了音と重なる位置）のカウントダウンは鳴らさない
     const tInPhase = phase.dur - offset;
     if (t >= now - 0.01 && tInPhase >= 0.7) {
-      sound.beep(Math.max(t, now), TONE.countdown.freq, TONE.countdown.dur);
+      sound.beep(Math.max(t, now), tone.countdown, TONE.countdown.dur);
     }
   }
 
@@ -239,10 +246,8 @@ function scheduleCues(phase, nextPhase, remaining) {
     [1047, 1319, 1568].forEach((freq, i) => {
       sound.beep(end + i * 0.18, freq, i === 2 ? 0.5 : 0.15);
     });
-  } else if (nextPhase.type === 'work') {
-    sound.beep(end, TONE.go.freq, TONE.go.dur);
   } else {
-    sound.beep(end, TONE.stop.freq, TONE.stop.dur);
+    sound.beep(end, tone.freq, tone.dur);
   }
 }
 
