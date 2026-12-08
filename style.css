@@ -354,7 +354,7 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
 .ring-track { stroke: var(--ring-track, rgba(0, 0, 0, 0.18)); }
 .ring-bar {
   stroke: var(--ring-bar, currentColor);
-  stroke-linecap: round;
+  stroke-linecap: butt;
   transition: stroke 0.2s;
 }
 
@@ -406,14 +406,14 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
   justify-content: flex-end;
   height: 12px;
   margin: 0 4px 24px;
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--ring-track, rgba(0, 0, 0, 0.18));
   overflow: hidden;
 }
 .total-gauge-bar {
   height: 100%;
   width: 100%;
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--ring-bar, currentColor);
   transition: background-color 0.2s;
 }
