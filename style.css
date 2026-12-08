@@ -37,6 +37,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0 auto;
 }
 
+/*
+ * iOS のホーム画面アプリでは、上端に position: fixed の要素がないと
+ * ステータスバー下にぼかしが付与される。高さ 10px 超の固定要素を置いて抑止する。
+ * background-clip: text で描画は透明にしつつ、背景色はステータスバーの色に反映される。
+ * 参考: https://qiita.com/na-trium-144/items/0add98a80ca2391e3f17
+ */
+.ios-blur-fix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  z-index: 2147483647;
+  pointer-events: none;
+  background-color: var(--bg);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-color 0.2s;
+}
+/* ステータスバーの色をタイマー画面の背景色に合わせる */
+body:has(#timer.phase-prep:not([hidden])) .ios-blur-fix { background-color: var(--c-prep); }
+body:has(#timer.phase-work:not([hidden])) .ios-blur-fix { background-color: var(--c-work); }
+body:has(#timer.phase-rest:not([hidden])) .ios-blur-fix { background-color: var(--c-rest); }
+body:has(#timer.phase-setRest:not([hidden])) .ios-blur-fix { background-color: var(--c-setrest); }
+body:has(#timer.phase-done:not([hidden])) .ios-blur-fix { background-color: var(--c-done); }
+body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-paused); }
+
 /* ---------- 設定画面 ---------- */
 
 .setup-header h1 {
