@@ -74,10 +74,6 @@ function configToQuery(config) {
   return `?${params}`;
 }
 
-function configTitle(c) {
-  return `${c.work}s/${c.rest}s ×${c.reps} ×${c.sets}set - Workout Timer`;
-}
-
 // ============================================================
 // フェーズ列の生成
 // ============================================================
@@ -524,7 +520,6 @@ function onConfigChanged() {
   $('total-time').textContent = formatClock(totalDuration(buildPhases(config)));
   // URL を更新してブックマークできるようにする
   history.replaceState(null, '', configToQuery(config));
-  document.title = configTitle(config);
 }
 
 function setValue(key, value, { writeInput = true } = {}) {
