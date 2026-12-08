@@ -41,7 +41,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
  * iOS のホーム画面アプリでは、上端に position: fixed の要素がないと
  * ステータスバー下にぼかしが付与される。高さ 10px 超の固定要素を置いて抑止する。
  * background-clip: text で描画は透明にしつつ、背景色はステータスバーの色に反映される。
+ * ステータスバーを black-translucent にするとこの判定自体が無効になるため指定しない。
  * 参考: https://qiita.com/na-trium-144/items/0add98a80ca2391e3f17
+ *       https://zenn.dev/uakihir0/articles/260920-ios27-pwa-blur
  */
 .ios-blur-fix {
   position: fixed;
@@ -52,11 +54,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 2147483647;
   pointer-events: none;
   background-color: var(--bg);
-  /* 【デバッグ用】一時的に可視化する
   -webkit-background-clip: text;
   background-clip: text;
-  */
-  background-color: red !important;
   transition: background-color 0.2s;
 }
 /* ステータスバーの色をタイマー画面の背景色に合わせる */
