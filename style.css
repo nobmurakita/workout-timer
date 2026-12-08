@@ -31,8 +31,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .screen {
   min-height: 100%;
-  /* 上端はステータスバー下のぼかしに掛からないよう、safe-area に余白を加算する */
-  padding: calc(env(safe-area-inset-top) + 16px) 16px max(16px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
   max-width: 520px;
   margin: 0 auto;
 }
