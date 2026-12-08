@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Workout Timer</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 設定画面 -->
+  <main id="setup" class="screen">
+    <header class="setup-header">
+      <h1>Workout Timer</h1>
+    </header>
+
+    <div class="section-head">
+      <h2 class="section-title">ワークアウト</h2>
+      <button type="button" id="btn-share-icon" class="icon-btn" aria-label="設定URLを共有" title="設定URLを共有">
+        <svg class="icon-share" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12"></path>
+          <path d="M7.5 7.5L12 3l4.5 4.5"></path>
+          <path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"></path>
+        </svg>
+        <svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+        </svg>
+      </button>
+    </div>
+    <section class="fields">
+      <div class="field" data-key="prep">
+        <label for="in-prep">準備</label>
+        <div class="stepper">
+          <button type="button" class="step" data-delta="-1" aria-label="減らす">−</button>
+          <input id="in-prep" type="number" inputmode="numeric" min="0">
+          <button type="button" class="step" data-delta="1" aria-label="増やす">＋</button>
+        </div>
+        <span class="unit"></span>
+      </div>
+      <div class="field" data-key="work">
+        <label for="in-work">ワーク</label>
+        <div class="stepper">
+          <button type="button" class="step" data-delta="-1" aria-label="減らす">−</button>
+          <input id="in-work" type="number" inputmode="numeric" min="1">
+          <button type="button" class="step" data-delta="1" aria-label="増やす">＋</button>
+        </div>
+        <span class="unit"></span>
+      </div>
+      <div class="field" data-key="rest">
+        <label for="in-rest">レスト</label>
+        <div class="stepper">
+          <button type="button" class="step" data-delta="-1" aria-label="減らす">−</button>
+          <input id="in-rest" type="number" inputmode="numeric" min="0">
+          <button type="button" class="step" data-delta="1" aria-label="増やす">＋</button>
+        </div>
+        <span class="unit"></span>
+      </div>
+      <div class="field" data-key="reps">
+        <label for="in-reps">レップ数</label>
+        <div class="stepper">
+          <button type="button" class="step" data-delta="-1" aria-label="減らす">−</button>
+          <input id="in-reps" type="number" inputmode="numeric" min="1">
+          <button type="button" class="step" data-delta="1" aria-label="増やす">＋</button>
+        </div>
+        <span class="unit"></span>
+      </div>
+      <div class="field" data-key="sets">
+        <label for="in-sets">セット数</label>
+        <div class="stepper">
+          <button type="button" class="step" data-delta="-1" aria-label="減らす">−</button>
+          <input id="in-sets" type="number" inputmode="numeric" min="1">
+          <button type="button" class="step" data-delta="1" aria-label="増やす">＋</button>
+        </div>
+        <span class="unit"></span>
+      </div>
+      <div class="field" data-key="setRest">
+        <label for="in-setRest">セット休憩</label>
+        <div class="stepper">
+          <button type="button" class="step" data-delta="-1" aria-label="減らす">−</button>
+          <input id="in-setRest" type="number" inputmode="numeric" min="0">
+          <button type="button" class="step" data-delta="1" aria-label="増やす">＋</button>
+        </div>
+        <span class="unit"></span>
+      </div>
+      <div class="field field-total">
+        <span class="total-label">合計</span>
+        <strong id="total-time" class="total-value">--:--</strong>
+      </div>
+    </section>
+
+    <h2 class="section-title">サウンド</h2>
+    <section class="sound-settings">
+      <div class="sound-row">
+        <label for="in-sound">ON/OFF</label>
+        <input id="in-sound" type="checkbox" class="switch" role="switch">
+      </div>
+      <div class="sound-row">
+        <label for="in-volume">音量</label>
+        <input id="in-volume" type="range" min="0" max="100" step="5" class="volume">
+        <span id="volume-value" class="unit"></span>
+      </div>
+    </section>
+
+    <button type="button" id="btn-start" class="btn-primary">スタート</button>
+
+  </main>
+
+  <!-- タイマー画面 -->
+  <main id="timer" class="screen" hidden>
+    <div class="timer-top">
+      <div class="counter"><span class="counter-label">レップ</span><span id="t-rep">1/1</span></div>
+      <div class="counter"><span class="counter-label">セット</span><span id="t-set">1/1</span></div>
+    </div>
+
+    <div class="timer-center">
+      <div class="ring">
+        <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring-track" cx="50" cy="50" r="45"></circle>
+          <circle id="t-progress" class="ring-bar" cx="50" cy="50" r="45"></circle>
+        </svg>
+        <div class="ring-content">
+          <div id="t-phase" class="phase-label">準備</div>
+          <div id="t-time" class="time">0</div>
+        </div>
+      </div>
+      <div id="t-next" class="next"></div>
+    </div>
+
+    <div class="timer-bottom">
+      <div class="remaining">残り <span id="t-total">--:--</span></div>
+      <div class="total-gauge"><div id="t-total-bar" class="total-gauge-bar"></div></div>
+      <div class="controls">
+        <button type="button" id="btn-stop" class="ctrl">終了</button>
+        <button type="button" id="btn-pause" class="ctrl ctrl-main">一時停止</button>
+        <button type="button" id="btn-skip" class="ctrl">スキップ</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

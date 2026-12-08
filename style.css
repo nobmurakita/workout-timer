@@ -1,0 +1,401 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --accent: #22b566;
+  --border: #e2e6ec;
+  --c-prep: #f4b400;
+  --c-work: #e5413a;
+  --c-rest: #3b82f6;
+  --c-setrest: #8b5cf6;
+  --c-done: #22a861;
+  --c-paused: #4b5563;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+.screen {
+  min-height: 100%;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ---------- 設定画面 ---------- */
+
+.setup-header h1 {
+  font-size: 1.1rem;
+  margin: 4px 0 10px;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* カードの見出し */
+.section-title {
+  margin: 14px 4px 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.setup-header + .section-title { margin-top: 0; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-head .section-title { margin-top: 0; margin-bottom: 0; }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+}
+.icon-btn:active { background: #e6e9ee; }
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 共有メニューがない環境で URL をコピーしたときはチェックマークに切り替える */
+.icon-btn .icon-done { display: none; }
+.icon-btn.copied { color: var(--accent); }
+.icon-btn.copied .icon-share { display: none; }
+.icon-btn.copied .icon-done { display: block; }
+
+/* 設定項目は1枚のカードにまとめ、行の間を区切り線にする */
+.fields,
+.sound-settings {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto 4.2em;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+}
+.field + .field { border-top: 1px solid var(--border); }
+
+.field label { font-weight: 600; }
+
+/* 合計時間（設定カードの最下部） */
+.field-total { grid-template-columns: 1fr auto; }
+.total-label { font-weight: 600; color: var(--muted); }
+.total-value {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.step {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: none;
+  border-radius: 8px;
+  background: #eef1f5;
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.step:active { background: #dde2ea; }
+
+.stepper input {
+  width: 4.2em;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #f7f9fb;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.unit {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+
+#btn-start { margin-top: 24px; }
+
+.sound-row {
+  display: grid;
+  grid-template-columns: 4em 1fr 3em;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.sound-row + .sound-row { border-top: 1px solid var(--border); }
+.sound-row label { font-weight: 600; }
+
+/* ON/OFF スイッチ */
+.switch {
+  grid-column: 2 / 4;
+  justify-self: end;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 13px;
+  background: #d5dae2;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+.switch:checked { background: var(--accent); }
+.switch:checked::after { transform: translateX(18px); }
+
+.volume {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.volume:disabled { opacity: 0.4; }
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.btn-primary:active { filter: brightness(0.9); }
+
+/* ---------- タイマー画面 ---------- */
+
+#timer {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  transition: background-color 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* フェーズごとの配色: 背景 / 文字 / リングのゲージ（背景より明るい色）/ リングの下地 */
+#timer.phase-prep {
+  background: var(--c-prep); color: #1c1600;
+  --ring-bar: #ffe07a; --ring-track: rgba(0, 0, 0, 0.15);
+}
+#timer.phase-work {
+  background: var(--c-work);
+  --ring-bar: #ffb1a8; --ring-track: rgba(0, 0, 0, 0.18);
+}
+#timer.phase-rest {
+  background: var(--c-rest);
+  --ring-bar: #a3c8ff; --ring-track: rgba(0, 0, 0, 0.18);
+}
+#timer.phase-setRest {
+  background: var(--c-setrest);
+  --ring-bar: #cdb8ff; --ring-track: rgba(0, 0, 0, 0.18);
+}
+#timer.phase-done {
+  background: var(--c-done);
+  --ring-bar: #9af0bd; --ring-track: rgba(0, 0, 0, 0.18);
+}
+#timer.paused {
+  background: var(--c-paused); color: #fff;
+  --ring-bar: #a3aab5; --ring-track: rgba(0, 0, 0, 0.2);
+}
+
+.timer-top {
+  display: flex;
+  justify-content: space-around;
+  font-variant-numeric: tabular-nums;
+}
+.counter { text-align: center; }
+.counter-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.7;
+  letter-spacing: 0.15em;
+}
+.counter span:last-child {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.timer-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 残り時間の円形ゲージ。直径は画面幅と高さの小さい方に合わせる */
+.ring {
+  --ring: min(86vw, 56vh, 560px);
+  position: relative;
+  width: var(--ring);
+  height: var(--ring);
+}
+
+.ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* 12時の位置から開始 */
+}
+
+.ring-track,
+.ring-bar {
+  fill: none;
+  stroke-width: 7;
+}
+.ring-track { stroke: var(--ring-track, rgba(0, 0, 0, 0.18)); }
+.ring-bar {
+  stroke: var(--ring-bar, currentColor);
+  stroke-linecap: round;
+  transition: stroke 0.2s;
+}
+
+.ring-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.phase-label {
+  font-size: calc(var(--ring) * 0.1);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.time {
+  font-size: calc(var(--ring) * 0.34);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: calc(var(--ring) * 0.06);
+}
+
+.next {
+  margin-top: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  opacity: 0.8;
+  min-height: 1.5em;
+}
+
+.timer-bottom { text-align: center; }
+
+.remaining {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+/* 全体の残り時間ゲージ。右寄せにして左端から減らす（円形ゲージの減り方に合わせる） */
+.total-gauge {
+  display: flex;
+  justify-content: flex-end;
+  height: 8px;
+  margin: 0 4px 14px;
+  border-radius: 4px;
+  background: var(--ring-track, rgba(0, 0, 0, 0.18));
+  overflow: hidden;
+}
+.total-gauge-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 4px;
+  background: var(--ring-bar, currentColor);
+  transition: background-color 0.2s;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 10px;
+}
+
+.ctrl {
+  padding: 18px 8px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  touch-action: manipulation;
+}
+.ctrl-main { font-size: 1.2rem; background: rgba(0, 0, 0, 0.4); }
+/* 完了画面は「戻る」ボタンだけなので横いっぱいにする */
+#timer.phase-done .controls { grid-template-columns: 1fr; }
+.ctrl:active { filter: brightness(1.3); }
