@@ -52,8 +52,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 2147483647;
   pointer-events: none;
   background-color: var(--bg);
+  /* 【デバッグ用】一時的に可視化する
   -webkit-background-clip: text;
   background-clip: text;
+  */
+  background-color: red !important;
   transition: background-color 0.2s;
 }
 /* ステータスバーの色をタイマー画面の背景色に合わせる */
