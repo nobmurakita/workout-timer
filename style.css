@@ -7,8 +7,8 @@
   --border: #e2e6ec;
   --c-prep: #f4b400;
   --c-work: #e5413a;
-  --c-rest: #3b82f6;
-  --c-setrest: #8b5cf6;
+  --c-rest: #60a5fa;
+  --c-setrest: #2563eb;
   --c-done: #22a861;
   --c-paused: #4b5563;
 }
@@ -147,6 +147,14 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
   font-variant-numeric: tabular-nums;
 }
 
+/* フェーズ構成のバー。各フェーズの長さに比例して色分けする（背景は app.js で設定） */
+.field-phases { grid-template-columns: 1fr; }
+.phase-bar {
+  height: 20px;
+  border-radius: 4px;
+  background: var(--border);
+}
+
 .stepper {
   display: flex;
   align-items: center;
@@ -281,11 +289,11 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
 }
 #timer.phase-rest {
   background: var(--c-rest);
-  --ring-bar: #a3c8ff; --ring-track: rgba(0, 0, 0, 0.18);
+  --ring-bar: #cfe2ff; --ring-track: rgba(0, 0, 0, 0.15);
 }
 #timer.phase-setRest {
   background: var(--c-setrest);
-  --ring-bar: #cdb8ff; --ring-track: rgba(0, 0, 0, 0.18);
+  --ring-bar: #9dbbff; --ring-track: rgba(0, 0, 0, 0.2);
 }
 #timer.phase-done {
   background: var(--c-done);
@@ -394,16 +402,16 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
 .total-gauge {
   display: flex;
   justify-content: flex-end;
-  height: 8px;
-  margin: 0 4px 14px;
-  border-radius: 4px;
+  height: 12px;
+  margin: 0 4px 24px;
+  border-radius: 6px;
   background: var(--ring-track, rgba(0, 0, 0, 0.18));
   overflow: hidden;
 }
 .total-gauge-bar {
   height: 100%;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--ring-bar, currentColor);
   transition: background-color 0.2s;
 }

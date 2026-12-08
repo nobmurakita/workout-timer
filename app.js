@@ -516,8 +516,38 @@ function syncAll() {
   onConfigChanged();
 }
 
+const PHASE_COLORS = {
+  prep: 'var(--c-prep)',
+  work: 'var(--c-work)',
+  rest: 'var(--c-rest)',
+  setRest: 'var(--c-setrest)',
+};
+
+/**
+ * フェーズ構成のバーを描画する。
+ * フェーズ数が多くなり得るため要素は作らず、連続する同じ種類をまとめた linear-gradient で表す。
+ */
+function renderPhaseBar(phases, total) {
+  const stops = [];
+  let pos = 0;
+  let i = 0;
+  while (i < phases.length) {
+    const type = phases[i].type;
+    const from = pos;
+    while (i < phases.length && phases[i].type === type) pos += phases[i++].dur;
+    const color = PHASE_COLORS[type];
+    stops.push(`${color} ${(from / total) * 100}% ${(pos / total) * 100}%`);
+  }
+  $('phase-bar').style.background = stops.length
+    ? `linear-gradient(to right, ${stops.join(', ')})`
+    : '';
+}
+
 function onConfigChanged() {
-  $('total-time').textContent = formatClock(totalDuration(buildPhases(config)));
+  const phases = buildPhases(config);
+  const total = totalDuration(phases);
+  $('total-time').textContent = formatClock(total);
+  renderPhaseBar(phases, total);
   // URL を更新してブックマークできるようにする
   history.replaceState(null, '', configToQuery(config));
 }
