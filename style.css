@@ -312,7 +312,7 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
 .counter { text-align: center; }
 .counter-label {
   display: block;
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 700;
   opacity: 0.7;
   letter-spacing: 0.15em;
@@ -384,7 +384,7 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
 
 .next {
   margin-top: 16px;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 600;
   opacity: 0.8;
   min-height: 1.5em;
@@ -393,6 +393,8 @@ body:has(#timer.paused:not([hidden])) .ios-blur-fix { background-color: var(--c-
 .timer-bottom { text-align: center; }
 
 .remaining {
+  font-size: 1.4rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   opacity: 0.8;
   margin-bottom: 6px;
